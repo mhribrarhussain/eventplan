@@ -3,307 +3,156 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Riphah Event Planner - Dashboard</title>
+    <title>Riphah Event Planner</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
     <style>
-        /* --- CSS VARIABLES & RESET --- */
-        :root {
-            --primary-color: #2c3e50;
-            --accent-color: #2980b9;
-            --bg-color: #f4f7f6;
-            --white: #ffffff;
-            --text-dark: #333;
-            --text-light: #777;
-            --danger: #e74c3c;
-            --warning: #f39c12;
-            --success: #27ae60;
-            --border-radius: 8px;
-            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Smooth fade in animation for rows */
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-dark);
-            line-height: 1.6;
-            padding: 20px;
-        }
-
-        /* --- LAYOUT --- */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: var(--white);
-            padding: 20px;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-        }
-
-        header {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            padding-bottom: 20px;
-            border-bottom: 2px solid #eee;
-        }
-
-        h1 {
-            color: var(--primary-color);
-            font-size: 1.8rem;
-        }
-
-        /* --- CONTROLS (SEARCH & ADD) --- */
-        .controls {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            width: 100%;
-            margin-bottom: 20px;
-            justify-content: space-between;
-        }
-
-        .search-box {
-            flex-grow: 1;
-            max-width: 400px;
-        }
-
-        input[type="text"], input[type="time"] {
-            width: 100%;
-            padding: 10px 15px;
-            border: 1px solid #ddd;
-            border-radius: var(--border-radius);
-            font-size: 1rem;
-            outline: none;
-            transition: border-color 0.3s;
-        }
-
-        input[type="text"]:focus {
-            border-color: var(--accent-color);
-        }
-
-        .btn {
-            padding: 10px 20px;
-            border: none;
-            border-radius: var(--border-radius);
-            cursor: pointer;
-            font-weight: 600;
-            transition: opacity 0.2s;
-            color: white;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .btn:hover {
-            opacity: 0.9;
-        }
-
-        .btn-primary { background-color: var(--accent-color); }
-        .btn-edit { background-color: var(--warning); padding: 6px 12px; font-size: 0.85rem; }
-        .btn-delete { background-color: var(--danger); padding: 6px 12px; font-size: 0.85rem; margin-left: 5px; }
-
-        /* --- TABLE STYLES --- */
-        .table-wrapper {
-            width: 100%;
-            overflow-x: auto; /* Horizontal scroll on mobile */
-            border-radius: var(--border-radius);
-            border: 1px solid #eee;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 800px; /* Forces scroll on small screens */
-        }
-
-        thead {
-            background-color: var(--primary-color);
-            color: var(--white);
-        }
-
-        th, td {
-            padding: 15px;
-            text-align: left;
-            border-bottom: 1px solid #eee;
-        }
-
-        th {
-            font-weight: 600;
-            white-space: nowrap;
-        }
-
-        tbody tr:nth-child(even) {
-            background-color: #f9f9f9;
-        }
-
-        tbody tr:hover {
-            background-color: #f1f1f1;
-        }
-
-        /* --- MODAL STYLES --- */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-
-        .modal {
-            background: var(--white);
-            padding: 30px;
-            border-radius: var(--border-radius);
-            width: 90%;
-            max-width: 500px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            position: relative;
-        }
-
-        .modal h2 {
-            margin-bottom: 20px;
-            color: var(--primary-color);
-        }
-
-        .form-group {
-            margin-bottom: 15px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: 600;
-            color: var(--text-dark);
-        }
-
-        .modal-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-            margin-top: 20px;
-        }
-
-        .btn-cancel {
-            background-color: #95a5a6;
-        }
-
-        /* --- RESPONSIVE ADJUSTMENTS --- */
-        @media (max-width: 768px) {
-            header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 10px;
-            }
-            
-            .controls {
-                flex-direction: column;
-            }
-
-            .search-box {
-                max-width: 100%;
-            }
-
-            .btn {
-                width: 100%;
-                justify-content: center;
-            }
-            
-            /* On mobile, table scrolls horizontally inside wrapper */
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
-<body>
+<body class="bg-gray-100 text-gray-800 min-h-screen">
 
-    <div class="container">
-        <header>
-            <h1>Riphah Event Planner</h1>
-            <button class="btn btn-primary" onclick="openModal()">+ Add New Event</button>
-        </header>
-
-        <div class="controls">
-            <div class="search-box">
-                <input type="text" id="searchInput" placeholder="Search by Event, CR/GR, or Room..." onkeyup="filterEvents()">
+    <nav class="bg-gradient-to-r from-blue-700 to-indigo-800 shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-calendar-check text-white text-2xl"></i>
+                    <span class="text-white text-xl font-bold tracking-wide">Riphah Planner</span>
+                </div>
+                <div class="text-white text-sm hidden sm:block bg-white/20 px-3 py-1 rounded-full">
+                    <i class="fa-solid fa-sync fa-spin mr-1" id="refreshIcon"></i> Auto-refresh: 30s
+                </div>
             </div>
         </div>
+    </nav>
 
-        <div class="table-wrapper">
-            <table id="eventsTable">
-                <thead>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-8 bg-white p-5 rounded-xl shadow-sm">
+            
+            <div class="relative w-full md:w-1/2">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <i class="fa-solid fa-magnifying-glass text-gray-400"></i>
+                </div>
+                <input type="text" id="searchInput" onkeyup="filterEvents()" 
+                    class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg leading-5 bg-gray-50 placeholder-gray-500 focus:outline-none focus:bg-white focus:ring-2 focus:ring-blue-500 transition duration-150 ease-in-out" 
+                    placeholder="Search Event, CR/GR, Room...">
+            </div>
+
+            <button onclick="openModal()" 
+                class="w-full md:w-auto flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition transform hover:scale-105 active:scale-95">
+                <i class="fa-solid fa-plus"></i> Add Event
+            </button>
+        </div>
+
+        <div class="hidden md:block overflow-hidden rounded-xl shadow-lg border border-gray-200 bg-white">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
                     <tr>
-                        <th>Event Part</th>
-                        <th>CR/GR Responsible</th>
-                        <th>Participants</th>
-                        <th>Time Slot</th>
-                        <th>Room/Location</th>
-                        <th>Resources</th>
-                        <th>Actions</th>
+                        <th class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Event Part</th>
+                        <th class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">CR/GR</th>
+                        <th class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Participants</th>
+                        <th class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Time / Loc</th>
+                        <th class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Resources</th>
+                        <th class="px-6 py-4 text-right text-xs font-bold text-gray-500 uppercase tracking-wider">Actions</th>
                     </tr>
                 </thead>
-                <tbody id="tableBody">
+                <tbody id="tableBody" class="bg-white divide-y divide-gray-200">
                     </tbody>
             </table>
         </div>
+
+        <div id="mobileCards" class="md:hidden grid grid-cols-1 gap-4">
+            </div>
+        
+        <div id="emptyState" class="hidden text-center py-12">
+            <i class="fa-solid fa-box-open text-gray-300 text-6xl mb-4"></i>
+            <p class="text-gray-500 text-lg">No events found.</p>
+        </div>
+
     </div>
 
-    <div class="modal-overlay" id="eventModal">
-        <div class="modal">
-            <h2 id="modalTitle">Add New Event</h2>
-            <form id="eventForm">
-                <input type="hidden" id="editIndex" value="-1">
-                
-                <div class="form-group">
-                    <label>Event Part</label>
-                    <input type="text" id="inputEvent" required placeholder="e.g. E-Games Competition">
-                </div>
-                
-                <div class="form-group">
-                    <label>CR/GR Responsible</label>
-                    <input type="text" id="inputCrgr" required placeholder="e.g. CR B, GR C">
-                </div>
-                
-                <div class="form-group">
-                    <label>Participants</label>
-                    <input type="text" id="inputParticipants" required placeholder="e.g. 10 Students">
-                </div>
-                
-                <div class="form-group">
-                    <label>Time Slot</label>
-                    <input type="text" id="inputTime" required placeholder="e.g. 10:15 - 11:00 AM">
-                </div>
-                
-                <div class="form-group">
-                    <label>Room/Location</label>
-                    <input type="text" id="inputRoom" required placeholder="e.g. Lab 1">
-                </div>
-                
-                <div class="form-group">
-                    <label>Resources</label>
-                    <input type="text" id="inputResources" required placeholder="e.g. Laptops, Internet">
-                </div>
+    <div id="eventModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-gray-900 bg-opacity-75 transition-opacity" aria-hidden="true" onclick="closeModal()"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
 
-                <div class="modal-actions">
-                    <button type="button" class="btn btn-cancel" onclick="closeModal()">Cancel</button>
-                    <button type="submit" class="btn btn-primary">Save Event</button>
+            <div class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg w-full">
+                <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start">
+                        <div class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 sm:mx-0 sm:h-10 sm:w-10">
+                            <i class="fa-solid fa-pen-to-square text-blue-600"></i>
+                        </div>
+                        <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
+                            <h3 class="text-lg leading-6 font-medium text-gray-900" id="modalTitle">Add Event</h3>
+                            <div class="mt-4 space-y-4">
+                                <input type="hidden" id="editIndex" value="-1">
+                                
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-700 uppercase mb-1">Event Name</label>
+                                    <input type="text" id="inputEvent" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2 border" placeholder="e.g. Speed Programming">
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-medium text-gray-700 uppercase mb-1">CR/GR</label>
+                                        <input type="text" id="inputCrgr" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2 border" placeholder="CR A, GR B">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-gray-700 uppercase mb-1">Participants</label>
+                                        <input type="text" id="inputParticipants" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2 border" placeholder="10 Students">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-medium text-gray-700 uppercase mb-1">Time</label>
+                                        <input type="text" id="inputTime" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2 border" placeholder="10:00 AM">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-gray-700 uppercase mb-1">Room</label>
+                                        <input type="text" id="inputRoom" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2 border" placeholder="Lab 1">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-700 uppercase mb-1">Resources</label>
+                                    <input type="text" id="inputResources" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2 border" placeholder="PC, Projector">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </form>
+                <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                    <button type="button" onclick="submitForm()" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 focus:outline-none sm:ml-3 sm:w-auto sm:text-sm">
+                        Save Changes
+                    </button>
+                    <button type="button" onclick="closeModal()" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">
+                        Cancel
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 
+    <div id="toast" class="fixed bottom-5 right-5 bg-gray-800 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        Action Completed
+    </div>
+
     <script>
-        // --- 1. DATA MANAGEMENT ---
-        
-        // Initial Dummy Data structure
+        // --- DATA & CONFIG ---
         const dummyData = [
             {
                 "event": "E-Games Competition",
@@ -331,159 +180,203 @@
             }
         ];
 
-        // Load data from LocalStorage or use Dummy Data
+        // --- STORAGE ---
         function loadData() {
-            const storedData = localStorage.getItem('riphahEvents');
-            if (storedData) {
-                return JSON.parse(storedData);
-            } else {
-                // Initialize localStorage with dummy data if empty
-                const initialStructure = { events: dummyData };
-                localStorage.setItem('riphahEvents', JSON.stringify(initialStructure));
-                return initialStructure;
-            }
+            const stored = localStorage.getItem('riphahEvents');
+            if (stored) return JSON.parse(stored);
+            localStorage.setItem('riphahEvents', JSON.stringify({ events: dummyData }));
+            return { events: dummyData };
         }
 
-        // Save data to LocalStorage
-        function saveData(dataObj) {
-            localStorage.setItem('riphahEvents', JSON.stringify(dataObj));
+        function saveData(data) {
+            localStorage.setItem('riphahEvents', JSON.stringify(data));
         }
 
-        // --- 2. RENDER LOGIC ---
-        
-        function renderTable(filterText = '') {
-            const dataObj = loadData();
+        // --- RENDER ---
+        function render() {
+            const filter = document.getElementById('searchInput').value.toLowerCase();
+            const data = loadData().events;
             const tbody = document.getElementById('tableBody');
-            tbody.innerHTML = ''; // Clear table
+            const mobileCards = document.getElementById('mobileCards');
+            const emptyState = document.getElementById('emptyState');
+            
+            tbody.innerHTML = '';
+            mobileCards.innerHTML = '';
+            let count = 0;
 
-            dataObj.events.forEach((item, index) => {
-                // Filter Logic
+            data.forEach((item, index) => {
                 const searchStr = `${item.event} ${item.crgr} ${item.room}`.toLowerCase();
-                if (filterText && !searchStr.includes(filterText.toLowerCase())) {
-                    return; // Skip this row
-                }
+                if (filter && !searchStr.includes(filter)) return;
 
+                count++;
+
+                // 1. Desktop Table Row
                 const tr = document.createElement('tr');
+                tr.className = "hover:bg-blue-50 transition duration-150 fade-in";
                 tr.innerHTML = `
-                    <td>${item.event}</td>
-                    <td>${item.crgr}</td>
-                    <td>${item.participants}</td>
-                    <td>${item.time}</td>
-                    <td>${item.room}</td>
-                    <td>${item.resources}</td>
-                    <td>
-                        <button class="btn btn-edit" onclick="editEvent(${index})">Edit</button>
-                        <button class="btn btn-delete" onclick="deleteEvent(${index})">Delete</button>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm font-bold text-gray-900">${item.event}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
+                            ${item.crgr}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <i class="fa-solid fa-users mr-1 text-gray-400"></i> ${item.participants}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <div class="flex flex-col">
+                            <span class="font-medium text-gray-700">${item.time}</span>
+                            <span class="text-xs text-gray-400">${item.room}</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        ${item.resources}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                        <button onclick="editEvent(${index})" class="text-indigo-600 hover:text-indigo-900 bg-indigo-100 p-2 rounded-lg mr-2 transition hover:bg-indigo-200" title="Edit">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                        <button onclick="deleteEvent(${index})" class="text-red-600 hover:text-red-900 bg-red-100 p-2 rounded-lg transition hover:bg-red-200" title="Delete">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
                     </td>
                 `;
                 tbody.appendChild(tr);
+
+                // 2. Mobile Card
+                const card = document.createElement('div');
+                card.className = "bg-white p-5 rounded-xl shadow border border-gray-100 fade-in";
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-lg font-bold text-gray-800">${item.event}</h3>
+                        <span class="text-xs bg-blue-100 text-blue-800 font-semibold px-2 py-1 rounded">${item.room}</span>
+                    </div>
+                    <div class="text-sm text-gray-600 mb-3 flex flex-wrap gap-y-1">
+                        <div class="w-1/2"><i class="fa-regular fa-clock text-gray-400 mr-1"></i> ${item.time}</div>
+                        <div class="w-1/2"><i class="fa-solid fa-user-tag text-gray-400 mr-1"></i> ${item.crgr}</div>
+                        <div class="w-1/2 mt-1"><i class="fa-solid fa-users text-gray-400 mr-1"></i> ${item.participants}</div>
+                        <div class="w-1/2 mt-1"><i class="fa-solid fa-layer-group text-gray-400 mr-1"></i> ${item.resources}</div>
+                    </div>
+                    <div class="flex gap-2 mt-4 pt-3 border-t border-gray-100">
+                        <button onclick="editEvent(${index})" class="flex-1 bg-gray-100 text-gray-700 py-2 rounded-lg font-medium text-sm hover:bg-gray-200 transition">
+                            <i class="fa-solid fa-pen mr-1"></i> Edit
+                        </button>
+                        <button onclick="deleteEvent(${index})" class="flex-1 bg-red-50 text-red-600 py-2 rounded-lg font-medium text-sm hover:bg-red-100 transition">
+                            <i class="fa-solid fa-trash mr-1"></i> Delete
+                        </button>
+                    </div>
+                `;
+                mobileCards.appendChild(card);
             });
+
+            if (count === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
         }
 
-        // --- 3. ADD / EDIT LOGIC ---
-
-        const modalOverlay = document.getElementById('eventModal');
-        const eventForm = document.getElementById('eventForm');
-        const modalTitle = document.getElementById('modalTitle');
-        const editIndexInput = document.getElementById('editIndex');
-
-        // Form Inputs
-        const inputEvent = document.getElementById('inputEvent');
-        const inputCrgr = document.getElementById('inputCrgr');
-        const inputParticipants = document.getElementById('inputParticipants');
-        const inputTime = document.getElementById('inputTime');
-        const inputRoom = document.getElementById('inputRoom');
-        const inputResources = document.getElementById('inputResources');
+        // --- ACTIONS ---
 
         function openModal() {
-            modalOverlay.style.display = 'flex';
-            eventForm.reset();
-            editIndexInput.value = '-1'; // Reset index to -1 (Add Mode)
-            modalTitle.innerText = "Add New Event";
+            document.getElementById('eventModal').classList.remove('hidden');
+            document.getElementById('modalTitle').innerText = "Add New Event";
+            document.getElementById('editIndex').value = "-1";
+            clearForm();
         }
 
         function closeModal() {
-            modalOverlay.style.display = 'none';
+            document.getElementById('eventModal').classList.add('hidden');
         }
 
-        // Handle Form Submit
-        eventForm.addEventListener('submit', function(e) {
-            e.preventDefault();
+        function clearForm() {
+            ['inputEvent', 'inputCrgr', 'inputParticipants', 'inputTime', 'inputRoom', 'inputResources'].forEach(id => {
+                document.getElementById(id).value = '';
+            });
+        }
 
+        function submitForm() {
+            const data = loadData();
+            const index = parseInt(document.getElementById('editIndex').value);
+            
             const newEvent = {
-                "event": inputEvent.value,
-                "crgr": inputCrgr.value,
-                "participants": inputParticipants.value,
-                "time": inputTime.value,
-                "room": inputRoom.value,
-                "resources": inputResources.value
+                event: document.getElementById('inputEvent').value || "Untitled Event",
+                crgr: document.getElementById('inputCrgr').value || "-",
+                participants: document.getElementById('inputParticipants').value || "-",
+                time: document.getElementById('inputTime').value || "-",
+                room: document.getElementById('inputRoom').value || "-",
+                resources: document.getElementById('inputResources').value || "-"
             };
 
-            const dataObj = loadData();
-            const index = parseInt(editIndexInput.value);
-
             if (index === -1) {
-                // Add New
-                dataObj.events.push(newEvent);
+                data.events.push(newEvent);
+                showToast("Event Added Successfully");
             } else {
-                // Edit Existing
-                dataObj.events[index] = newEvent;
+                data.events[index] = newEvent;
+                showToast("Event Updated Successfully");
             }
 
-            saveData(dataObj);
-            renderTable();
+            saveData(data);
+            render();
             closeModal();
-        });
+        }
 
-        // Edit Button Click
         window.editEvent = function(index) {
-            const dataObj = loadData();
-            const item = dataObj.events[index];
+            const data = loadData().events[index];
+            document.getElementById('modalTitle').innerText = "Edit Event";
+            document.getElementById('editIndex').value = index;
+            
+            document.getElementById('inputEvent').value = data.event;
+            document.getElementById('inputCrgr').value = data.crgr;
+            document.getElementById('inputParticipants').value = data.participants;
+            document.getElementById('inputTime').value = data.time;
+            document.getElementById('inputRoom').value = data.room;
+            document.getElementById('inputResources').value = data.resources;
 
-            // Populate form
-            inputEvent.value = item.event;
-            inputCrgr.value = item.crgr;
-            inputParticipants.value = item.participants;
-            inputTime.value = item.time;
-            inputRoom.value = item.room;
-            inputResources.value = item.resources;
-
-            // Set Edit Mode
-            editIndexInput.value = index;
-            modalTitle.innerText = "Edit Event";
-            modalOverlay.style.display = 'flex';
+            document.getElementById('eventModal').classList.remove('hidden');
         };
-
-        // --- 4. DELETE LOGIC ---
 
         window.deleteEvent = function(index) {
             if(confirm("Are you sure you want to delete this event?")) {
-                const dataObj = loadData();
-                dataObj.events.splice(index, 1); // Remove item
-                saveData(dataObj);
-                renderTable(); // Re-render
+                const data = loadData();
+                data.events.splice(index, 1);
+                saveData(data);
+                render();
+                showToast("Event Deleted");
             }
         };
-
-        // --- 5. SEARCH LOGIC ---
 
         function filterEvents() {
-            const query = document.getElementById('searchInput').value;
-            renderTable(query);
+            render();
         }
 
-        // Close modal if clicking outside
-        window.onclick = function(event) {
-            if (event.target == modalOverlay) {
-                closeModal();
-            }
+        // --- UTILS ---
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
         }
 
-        // Initial Load
+        // --- INITIALIZATION ---
+        
         window.onload = function() {
-            renderTable();
+            render();
+            
+            // Auto Refresh every 30 seconds
+            setInterval(() => {
+                render();
+                // Spin icon to show refresh happened
+                const icon = document.getElementById('refreshIcon');
+                icon.classList.add('text-blue-300');
+                setTimeout(() => icon.classList.remove('text-blue-300'), 500);
+            }, 30000);
         };
-
     </script>
 </body>
 </html>
